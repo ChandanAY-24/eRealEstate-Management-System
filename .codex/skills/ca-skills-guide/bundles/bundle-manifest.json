@@ -1,0 +1,162 @@
+{
+  "bundle_version": "1.0.0",
+  "modes": {
+    "vibe": {
+      "commands": [
+        "activate-ca-agent",
+        "dashboard-ca-agent",
+        "errorlogs-ca-agent",
+        "implement-ca-agent",
+        "plan-ca-agent",
+        "review-ca-agent",
+        "run-ca-agent",
+        "security-audit-ca-agent",
+        "verify-ca-agent"
+      ],
+      "skills": [
+        "accessibility-auditor",
+        "andrej-karpathy-skill",
+        "clean-room-bla",
+        "code-reviewer",
+        "debugging-analyst",
+        "deepmind-agent-capabilities",
+        "documentation-sync",
+        "mnc-guardrail",
+        "prd-writer",
+        "prompt-builder",
+        "requirements-analysis",
+        "security-auditor",
+        "task-planner",
+        "ui-fidelity-review",
+        "ui-ux-design-expert",
+        "workflow-deployment-guider"
+      ]
+    },
+    "sdlc": {
+      "commands": [
+        "activate-ca-agent",
+        "change-request-ca-agent",
+        "dashboard-ca-agent",
+        "errorlogs-ca-agent",
+        "gitlogs-ca-agent",
+        "handoff-ca-agent",
+        "implement-ca-agent",
+        "plan-ca-agent",
+        "release-check-ca-agent",
+        "review-ca-agent",
+        "run-ca-agent",
+        "security-audit-ca-agent",
+        "spec-check-ca-agent",
+        "task-ca-agent",
+        "tdd-ca-agent",
+        "testing-ca-agent",
+        "verify-ca-agent"
+      ],
+      "skills": [
+        "accessibility-auditor",
+        "andrej-karpathy-skill",
+        "api-contract-review",
+        "architecture-review",
+        "clean-room-bla",
+        "code-reviewer",
+        "database-migration-review",
+        "debugging-analyst",
+        "deepmind-agent-capabilities",
+        "documentation-sync",
+        "mnc-guardrail",
+        "performance-profiler",
+        "prd-writer",
+        "prompt-builder",
+        "release-validator",
+        "requirements-analysis",
+        "security-auditor",
+        "spec-validator",
+        "task-planner",
+        "tdd-enforcer",
+        "ui-fidelity-review",
+        "ui-ux-design-expert",
+        "workflow-deployment-guider"
+      ]
+    },
+    "adlc": {
+      "commands": [
+        "activate-ca-agent",
+        "change-request-ca-agent",
+        "dashboard-ca-agent",
+        "errorlogs-ca-agent",
+        "gitlogs-ca-agent",
+        "handoff-ca-agent",
+        "implement-ca-agent",
+        "plan-ca-agent",
+        "release-check-ca-agent",
+        "review-ca-agent",
+        "run-ca-agent",
+        "security-audit-ca-agent",
+        "spec-check-ca-agent",
+        "task-ca-agent",
+        "tdd-ca-agent",
+        "team-1-ca-agent",
+        "team-10-ca-agent",
+        "team-11-ca-agent",
+        "team-12-ca-agent",
+        "team-13-ca-agent",
+        "team-14-ca-agent",
+        "team-2-ca-agent",
+        "team-3-ca-agent",
+        "team-4-ca-agent",
+        "team-5-ca-agent",
+        "team-6-ca-agent",
+        "team-7-ca-agent",
+        "team-8-ca-agent",
+        "team-9-ca-agent",
+        "team-ecosystem-ca-agent",
+        "testing-ca-agent",
+        "verify-ca-agent"
+      ],
+      "skills": [
+        "accessibility-auditor",
+        "adlc-evals",
+        "agentic-team-ecosystem",
+        "andrej-karpathy-skill",
+        "api-contract-review",
+        "architecture-review",
+        "clean-room-bla",
+        "code-reviewer",
+        "database-migration-review",
+        "debugging-analyst",
+        "deepmind-agent-capabilities",
+        "documentation-sync",
+        "fde-engagement",
+        "ml-evaluation",
+        "mnc-guardrail",
+        "performance-profiler",
+        "prd-writer",
+        "prompt-builder",
+        "release-validator",
+        "requirements-analysis",
+        "security-auditor",
+        "spec-validator",
+        "task-planner",
+        "tdd-enforcer",
+        "ui-fidelity-review",
+        "ui-ux-design-expert",
+        "workflow-deployment-guider"
+      ]
+    }
+  },
+  "counts": {
+    "vibe": {
+      "commands": 9,
+      "skills": 16
+    },
+    "sdlc": {
+      "commands": 17,
+      "skills": 23
+    },
+    "adlc": {
+      "commands": 32,
+      "skills": 27
+    }
+  },
+  "total_unique_files": 89
+}

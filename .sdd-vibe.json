@@ -1,0 +1,8 @@
+{
+  "framework": "agentic-sdd-vibe",
+  "mode": "sdlc",
+  "commands_count": 17,
+  "skills_count": 23,
+  "skill_path": ".agents/skills/ca-skills-guide",
+  "activated_at": "2026-12-07T15:14:49Z"
+}

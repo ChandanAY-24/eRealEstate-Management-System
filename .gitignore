@@ -1,0 +1,20 @@
+# Agentic-SDD-Vibe local runtime & task-tracker
+logs/*.log
+task-tracker/
+
+# Local reference & prompt guides (excluded from repo push)
+ca-skills-guide/
+my-prompts-guide/
+
+# Dependencies, builds & local env secrets
+node_modules/
+dist/
+.vite/
+.venv/
+.env
+.env.*
+!.env.example
+Supabase Credentials.txt
+*.tsbuildinfo
+*.pem
+*.key
