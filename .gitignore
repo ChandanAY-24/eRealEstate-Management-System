@@ -9,6 +9,7 @@ my-prompts-guide/
 .codex/
 .cursor/
 .windsurf/
+.github/prompts/
 
 # Dependencies, builds & local env secrets
 node_modules/
