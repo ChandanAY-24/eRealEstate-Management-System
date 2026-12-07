@@ -2,9 +2,13 @@
 logs/*.log
 task-tracker/
 
-# Local reference & prompt guides (excluded from repo push)
+# Local reference, prompt guides & IDE agent folders (excluded from repo push)
 ca-skills-guide/
 my-prompts-guide/
+.claude/
+.codex/
+.cursor/
+.windsurf/
 
 # Dependencies, builds & local env secrets
 node_modules/
