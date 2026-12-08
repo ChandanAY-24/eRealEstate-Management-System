@@ -1,58 +1,68 @@
 @import "tailwindcss";
 
 :root {
-  --bg-canvas: #eae7e1;
-  --bg-surface: #eae7e1;
-  --bg-elevated: #f1eee9;
-  --text-primary: #182026;
-  --text-secondary: #434d56;
-  --text-muted: #5f6973;
+  --bg-canvas: #f5f3ef;
+  --bg-surface: #ffffff;
+  --bg-elevated: #f3f2ee;
+  --text-primary: #16181d;
+  --text-secondary: #4b5563;
+  --text-muted: #6b7280;
 
-  --accent-primary: #0f766e;
-  --accent-primary-hover: #0d5e58;
-  --accent-amber: #d97706;
+  --accent-primary: #16181d;
+  --accent-primary-hover: #2c303a;
+  --accent-primary-fg: #ffffff;
+  --accent-brand: #3f7d5c;
+  --accent-blue: #2563eb;
+  --accent-amber: #ea580c;
   --status-success: #15803d;
-  --status-warning: #b45309;
+  --status-warning: #ea580c;
   --status-danger: #b91c1c;
-  --border-subtle: rgba(15, 23, 42, 0.06);
-  --backdrop-scrim: rgba(24, 32, 38, 0.48);
+  --border-subtle: #e8e6e1;
+  --border-strong: #d6d3cd;
+  --backdrop-scrim: rgba(22, 24, 29, 0.48);
 
-  /* 135deg Warm Stone Neumorphism */
-  --light-angle: 135deg;
-  --neu-shadow-raised: 8px 8px 18px #cbc7bf, -8px -8px 18px #ffffff;
-  --neu-shadow-sm: 4px 4px 10px #cbc7bf, -4px -4px 10px #ffffff;
-  --neu-shadow-inset: inset 5px 5px 10px #cbc7bf, inset -5px -5px 10px #ffffff;
-  --neu-shadow-pressed: inset 3px 3px 6px #c5c0b8, inset -3px -3px 6px #ffffff;
+  /* Porchlight Soft Diffused Ambient Elevation */
+  --shadow-card: 0 1px 3px rgba(22, 24, 29, 0.04), 0 8px 24px rgba(22, 24, 29, 0.03);
+  --shadow-sm: 0 1px 2px rgba(22, 24, 29, 0.05);
+  --shadow-elevated: 0 8px 28px -4px rgba(22, 24, 29, 0.08), 0 1px 3px rgba(22, 24, 29, 0.04);
+  --shadow-inset: inset 0 1px 2px rgba(22, 24, 29, 0.03);
+  --luxury-gold: #d4af37;
+  --luxury-champagne: #e8d5a3;
+  --luxury-bronze: #9a7b3a;
 
   --font-display: "Plus Jakarta Sans", system-ui, sans-serif;
-  --font-body: "Inter", system-ui, sans-serif;
+  --font-body: "Plus Jakarta Sans", "Inter", system-ui, sans-serif;
   --font-mono: "JetBrains Mono", ui-monospace, monospace;
-  --text-display: clamp(1.375rem, 1.1rem + 1.2vw, 1.875rem);
+  --text-display: clamp(1.5rem, 1.15rem + 1.2vw, 2rem);
   --text-title: clamp(1.125rem, 1rem + 0.5vw, 1.375rem);
 }
 
 .dark {
-  --bg-canvas: #1d2127;
-  --bg-surface: #1d2127;
-  --bg-elevated: #232830;
-  --text-primary: #f1f5f9;
+  --bg-canvas: #0f1419;
+  --bg-surface: #161b22;
+  --bg-elevated: #1c232d;
+  --text-primary: #f8fafc;
   --text-secondary: #cbd5e1;
   --text-muted: #94a3b8;
 
-  --accent-primary: #14b8a6;
-  --accent-primary-hover: #2dd4bf;
-  --accent-amber: #f59e0b;
+  --accent-primary: #f8fafc;
+  --accent-primary-hover: #e2e8f0;
+  --accent-primary-fg: #0f1419;
+  --accent-brand: #4ade80;
+  --accent-blue: #60a5fa;
+  --accent-amber: #fb923c;
   --status-success: #22c55e;
-  --status-warning: #f59e0b;
+  --status-warning: #fb923c;
   --status-danger: #ef4444;
-  --border-subtle: rgba(255, 255, 255, 0.06);
-  --backdrop-scrim: rgba(10, 12, 16, 0.68);
+  --border-subtle: rgba(255, 255, 255, 0.08);
+  --border-strong: rgba(255, 255, 255, 0.14);
+  --backdrop-scrim: rgba(10, 12, 16, 0.72);
 
-  /* 135deg Dark Slate Neumorphism */
-  --neu-shadow-raised: 8px 8px 18px #13161b, -8px -8px 18px #272c34;
-  --neu-shadow-sm: 4px 4px 10px #13161b, -4px -4px 10px #272c34;
-  --neu-shadow-inset: inset 5px 5px 10px #13161b, inset -5px -5px 10px #272c34;
-  --neu-shadow-pressed: inset 3px 3px 6px #111418, inset -3px -3px 6px #292f37;
+  /* Crisp Dark Architectural CRM Elevation */
+  --shadow-card: 0 1px 3px rgba(0, 0, 0, 0.25), 0 8px 24px rgba(0, 0, 0, 0.2);
+  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.25);
+  --shadow-elevated: 0 8px 28px -4px rgba(0, 0, 0, 0.45), 0 1px 3px rgba(0, 0, 0, 0.3);
+  --shadow-inset: inset 0 1px 2px rgba(0, 0, 0, 0.22);
 }
 
 html {
@@ -62,10 +72,24 @@ html {
 html,
 body {
   background-color: var(--bg-canvas);
+  background-image: radial-gradient(
+    ellipse 90% 340px at 50% 0%,
+    color-mix(in srgb, #dbeafe 38%, transparent) 0%,
+    transparent 75%
+  );
+  background-repeat: no-repeat;
   color: var(--text-primary);
   font-family: var(--font-body);
   -webkit-font-smoothing: antialiased;
   overflow-x: hidden;
+}
+
+.dark body {
+  background-image: radial-gradient(
+    ellipse 90% 340px at 50% 0%,
+    color-mix(in srgb, #1e3a8a 18%, transparent) 0%,
+    transparent 75%
+  );
 }
 
 h1,
@@ -82,30 +106,30 @@ h4,
   font-variant-numeric: tabular-nums;
 }
 
-/* Neumorphic utility classes */
+/* Crisp Architectural CRM surface utility classes */
 .neu-raised {
   background-color: var(--bg-surface);
   border: 1px solid var(--border-subtle);
-  box-shadow: var(--neu-shadow-raised);
+  box-shadow: var(--shadow-card);
 }
 
 .neu-sm {
   background-color: var(--bg-surface);
   border: 1px solid var(--border-subtle);
-  box-shadow: var(--neu-shadow-sm);
+  box-shadow: var(--shadow-sm);
 }
 
 .neu-inset {
-  background-color: var(--bg-surface);
+  background-color: var(--bg-elevated);
   border: 1px solid var(--border-subtle);
-  box-shadow: var(--neu-shadow-inset);
+  box-shadow: var(--shadow-inset);
 }
 
 .neu-btn {
   background-color: var(--bg-surface);
   border: 1px solid var(--border-subtle);
-  box-shadow: var(--neu-shadow-sm);
-  transition: box-shadow 150ms ease-out, transform 150ms ease-out, color 150ms ease-out;
+  box-shadow: var(--shadow-sm);
+  transition: background-color 150ms ease-out, border-color 150ms ease-out, box-shadow 150ms ease-out, color 150ms ease-out;
 }
 
 .neu-modal-scrim {
@@ -144,21 +168,274 @@ h4,
 }
 
 .neu-card-hover {
-  transition: transform 180ms ease-out, box-shadow 180ms ease-out;
+  transition:
+    transform 200ms cubic-bezier(0.16, 1, 0.3, 1),
+    box-shadow 200ms cubic-bezier(0.16, 1, 0.3, 1),
+    border-color 200ms ease-out;
 }
 
 .neu-card-hover:hover {
-  transform: translateY(-2px);
+  transform: translateY(-4px);
+  box-shadow: var(--shadow-elevated);
+  border-color: color-mix(in srgb, var(--accent-blue) 28%, var(--border-subtle));
+}
+
+@keyframes ambientFloat {
+  0% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  100% {
+    transform: translate3d(18px, -14px, 0) scale(1.06);
+  }
+}
+
+.neu-ambient-float {
+  animation: ambientFloat 9s ease-in-out infinite alternate;
+}
+
+@keyframes barSweepX {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+
+.neu-bar-sweep {
+  transform-origin: left center;
+  animation: barSweepX 680ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+/* Underline Draw for nav & editorial links */
+.neu-underline-draw {
+  position: relative;
+}
+
+.neu-underline-draw::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -3px;
+  height: 2px;
+  border-radius: 9999px;
+  background-color: var(--accent-primary);
+  transform: scaleX(0);
+  transform-origin: left center;
+  transition: transform 200ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.neu-underline-draw:hover::after,
+.neu-underline-draw:focus-visible::after {
+  transform: scaleX(1);
+}
+
+/* Marker Highlight & Gradient Sweep for hero key phrase */
+.neu-marker-highlight {
+  position: relative;
+  display: inline-block;
+  padding-inline: 0.2em;
+  background: linear-gradient(
+    120deg,
+    color-mix(in srgb, var(--accent-primary) 16%, transparent) 0%,
+    color-mix(in srgb, var(--accent-amber) 18%, transparent) 100%
+  );
+  border-radius: 0.35rem;
+}
+
+@keyframes neuGradientSweep {
+  0%,
+  100% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+}
+
+.neu-gradient-text {
+  background: linear-gradient(
+    90deg,
+    var(--accent-primary),
+    #0d9488,
+    var(--accent-amber),
+    var(--accent-primary)
+  );
+  background-size: 220% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: neuGradientSweep 6s ease-in-out infinite;
+}
+
+/* Glow Border (use max 1 per viewport for AI/Featured surface) */
+.neu-glow-border {
+  position: relative;
+  border: 1px solid color-mix(in srgb, var(--accent-primary) 34%, var(--border-subtle));
+  box-shadow:
+    var(--shadow-card),
+    0 0 0 1px color-mix(in srgb, var(--accent-primary) 14%, transparent),
+    0 10px 28px -12px color-mix(in srgb, var(--accent-primary) 26%, transparent);
+}
+
+/* Scroll Fade Up (IntersectionObserver controlled) */
+.neu-fade-section {
+  opacity: 0;
+  transform: translateY(22px) scale(0.985);
+  transition:
+    opacity 520ms cubic-bezier(0.16, 1, 0.3, 1),
+    transform 520ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.neu-fade-section[data-visible="true"] {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+}
+
+/* Chart Animations (<= 600ms, disabled under prefers-reduced-motion) */
+@keyframes neuBarGrow {
+  from {
+    transform: scaleY(0);
+  }
+  to {
+    transform: scaleY(1);
+  }
+}
+
+.neu-bar-grow {
+  transform-origin: bottom center;
+  animation: neuBarGrow 520ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+@keyframes neuDonutSweep {
+  from {
+    stroke-dashoffset: var(--donut-circumference, 251.2);
+  }
+}
+
+.neu-donut-sweep {
+  animation: neuDonutSweep 600ms cubic-bezier(0.16, 1, 0.3, 1) both;
 }
 
 .neu-btn:hover:not(:disabled) {
-  transform: translateY(-1px);
+  background-color: var(--bg-elevated);
+  border-color: var(--border-strong);
 }
 
 .neu-btn:active:not(:disabled),
 .neu-btn[data-active="true"] {
-  box-shadow: var(--neu-shadow-pressed);
-  transform: translateY(0);
+  background-color: var(--bg-elevated);
+  border-color: color-mix(in srgb, var(--accent-primary) 40%, var(--border-subtle));
+  box-shadow: none;
+}
+
+.neu-btn-3d:active:not(:disabled) {
+  filter: brightness(0.96);
+}
+
+/* Subtle diagonal shimmer on hover/focus only for hero primary CTAs */
+.neu-shimmer {
+  position: relative;
+  overflow: hidden;
+}
+
+.neu-shimmer::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  transform: translateX(-120%) skewX(-18deg);
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(255, 255, 255, 0.24) 50%,
+    transparent 100%
+  );
+  pointer-events: none;
+}
+
+.neu-shimmer:hover::after,
+.neu-shimmer:focus-visible::after {
+  animation: neuShimmerSweep 650ms ease-out forwards;
+}
+
+@keyframes neuShimmerSweep {
+  to {
+    transform: translateX(120%) skewX(-18deg);
+  }
+}
+
+/* Skeleton shimmer */
+@keyframes neuSkeletonPulse {
+  0%,
+  100% {
+    opacity: 0.55;
+  }
+  50% {
+    opacity: 0.92;
+  }
+}
+
+.neu-skeleton {
+  background: color-mix(in srgb, var(--text-muted) 14%, var(--bg-surface));
+  animation: neuSkeletonPulse 1.5s ease-in-out infinite;
+}
+
+/* Dot Waves (AI thinking / async indicator) */
+@keyframes neuDotWave {
+  0%,
+  80%,
+  100% {
+    transform: translateY(0);
+    opacity: 0.45;
+  }
+  40% {
+    transform: translateY(-4px);
+    opacity: 1;
+  }
+}
+
+.neu-dot-wave {
+  animation: neuDotWave 1.1s ease-in-out infinite;
+}
+
+/* Toast Slide-In & Error Shake */
+@keyframes neuToastIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px) scale(0.97);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.neu-toast-in {
+  animation: neuToastIn 200ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+@keyframes neuErrorShake {
+  0%,
+  100% {
+    transform: translateX(0);
+  }
+  20% {
+    transform: translateX(-4px);
+  }
+  40% {
+    transform: translateX(4px);
+  }
+  60% {
+    transform: translateX(-3px);
+  }
+  80% {
+    transform: translateX(3px);
+  }
+}
+
+.neu-error-shake {
+  animation: neuErrorShake 280ms ease-out;
 }
 
 .neu-btn:focus-visible,
@@ -234,4 +511,89 @@ h4,
 .landing-focus:focus-visible {
   outline: 2px solid var(--l-accent);
   outline-offset: 2px;
+}
+
+/* ==========================================================================
+   Luxury 3D & Animated Motion Graphics Utilities
+   ========================================================================== */
+.luxury-gold-text {
+  background: linear-gradient(
+    110deg,
+    #785212 0%,
+    #b68624 42%,
+    #8c6216 72%,
+    #5f3f0b 100%
+  );
+  background-size: 200% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: neuGradientSweep 7s ease-in-out infinite;
+}
+
+.dark .luxury-gold-text {
+  background: linear-gradient(
+    110deg,
+    #c9a236 0%,
+    #f5e6b3 42%,
+    #d4af37 72%,
+    #a88228 100%
+  );
+  background-size: 200% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.luxury-blueprint-grid {
+  background-image:
+    linear-gradient(to right, color-mix(in srgb, var(--luxury-gold) 12%, transparent) 1px, transparent 1px),
+    linear-gradient(to bottom, color-mix(in srgb, var(--luxury-gold) 12%, transparent) 1px, transparent 1px);
+  background-size: 44px 44px;
+  mask-image: radial-gradient(ellipse 80% 75% at 50% 35%, black 35%, transparent 100%);
+}
+
+@keyframes luxuryMarquee {
+  0% {
+    transform: translateX(0);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+.luxury-marquee-track {
+  display: flex;
+  width: max-content;
+  animation: luxuryMarquee 32s linear infinite;
+}
+
+.luxury-marquee-track:hover {
+  animation-play-state: paused;
+}
+
+.luxury-perspective-stage {
+  perspective: 1200px;
+}
+
+.luxury-tilt-card {
+  transform-style: preserve-3d;
+  transition:
+    transform 260ms cubic-bezier(0.16, 1, 0.3, 1),
+    box-shadow 260ms cubic-bezier(0.16, 1, 0.3, 1),
+    border-color 260ms ease;
+}
+
+@keyframes luxuryStrokeDraw {
+  from {
+    stroke-dashoffset: 320;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+.luxury-stroke-draw {
+  stroke-dasharray: 320;
+  animation: luxuryStrokeDraw 1.8s cubic-bezier(0.16, 1, 0.3, 1) both;
 }

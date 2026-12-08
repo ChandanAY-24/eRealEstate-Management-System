@@ -6,10 +6,12 @@ import { BentoCapabilities } from '@/components/landing/BentoCapabilities'
 import { HeroProductPreview } from '@/components/landing/HeroProductPreview'
 import { LandingFooter } from '@/components/landing/LandingFooter'
 import { LandingNavbar } from '@/components/landing/LandingNavbar'
+import { LuxuryShowcaseCarousel } from '@/components/landing/LuxuryShowcaseCarousel'
 import { PricingAndFaq } from '@/components/landing/PricingAndFaq'
 import { ReviewsAndCommentsSection } from '@/components/landing/ReviewsAndCommentsSection'
 import { RolePreviewTabs } from '@/components/landing/RolePreviewTabs'
 import { WhyChooseUsSection } from '@/components/landing/WhyChooseUsSection'
+import { NeuFadeUp } from '@/components/ui/NeuPrimitives'
 import { useAppStore } from '@/stores/useAppStore'
 import { useAuthOrgStore } from '@/stores/useAuthOrgStore'
 import { usePropertyStore } from '@/stores/usePropertyStore'
@@ -55,23 +57,42 @@ export function LandingAuthPage() {
           onSearchMarketplace={handleSearchMarketplace}
         />
 
-        <BentoCapabilities
-          onOpenMarketplace={() => enterWorkspaceAs('buyer', 'marketplace')}
-          onOpenPipeline={() => enterWorkspaceAs('agent', 'crm-pipeline')}
-        />
+        <NeuFadeUp delay={30}>
+          <LuxuryShowcaseCarousel
+            onSelectCity={(city) => handleSearchMarketplace('', city)}
+            onOpenMarketplace={() => enterWorkspaceAs('buyer', 'marketplace')}
+          />
+        </NeuFadeUp>
 
-        <WhyChooseUsSection />
+        <NeuFadeUp delay={40}>
+          <BentoCapabilities
+            onOpenMarketplace={() => enterWorkspaceAs('buyer', 'marketplace')}
+            onOpenPipeline={() => enterWorkspaceAs('agent', 'crm-pipeline')}
+          />
+        </NeuFadeUp>
 
-        <RolePreviewTabs onLaunchPersona={enterWorkspaceAs} />
+        <NeuFadeUp delay={60}>
+          <WhyChooseUsSection />
+        </NeuFadeUp>
 
-        <ReviewsAndCommentsSection />
+        <NeuFadeUp delay={60}>
+          <RolePreviewTabs onLaunchPersona={enterWorkspaceAs} />
+        </NeuFadeUp>
 
-        <PricingAndFaq
-          onOpenAuth={handleOpenAuth}
-          onLaunchDemo={() => enterWorkspaceAs('agent', 'crm-pipeline')}
-        />
+        <NeuFadeUp delay={60}>
+          <ReviewsAndCommentsSection />
+        </NeuFadeUp>
 
-        <AboutAndContactSection />
+        <NeuFadeUp delay={60}>
+          <PricingAndFaq
+            onOpenAuth={handleOpenAuth}
+            onLaunchDemo={() => enterWorkspaceAs('agent', 'crm-pipeline')}
+          />
+        </NeuFadeUp>
+
+        <NeuFadeUp delay={60}>
+          <AboutAndContactSection />
+        </NeuFadeUp>
       </main>
 
       <LandingFooter onOpenAuth={handleOpenAuth} />
