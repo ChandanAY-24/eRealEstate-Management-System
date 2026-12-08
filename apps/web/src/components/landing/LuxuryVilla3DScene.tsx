@@ -77,6 +77,8 @@ interface LuxuryVilla3DSceneProps {
   featuredTitle?: string
   featuredCity?: string
   featuredPriceINR?: number
+  lightingMode?: 'morning' | 'night'
+  variant?: 'card' | 'hero-bleed'
   onInspectProperty?: () => void
 }
 
@@ -84,6 +86,8 @@ export function LuxuryVilla3DScene({
   featuredTitle = 'The Crest Sky-Villa · Worli Sea Face',
   featuredCity = 'Mumbai',
   featuredPriceINR = 148000000,
+  lightingMode = 'night',
+  variant = 'card',
   onInspectProperty,
 }: LuxuryVilla3DSceneProps) {
   const containerRef = useRef<HTMLDivElement | null>(null)
@@ -101,6 +105,7 @@ export function LuxuryVilla3DScene({
 
   // Mutable refs for smooth animation loop without re-creating WebGL context
   const autoRotateRef = useRef(autoRotate)
+  const lightingModeRef = useRef(lightingMode)
   const desiredCamPosRef = useRef(new THREE.Vector3(...CAMERA_PRESETS.orbit.pos))
   const desiredTargetRef = useRef(new THREE.Vector3(...CAMERA_PRESETS.orbit.target))
   const pointerOffsetRef = useRef({ x: 0, y: 0 })
@@ -121,6 +126,10 @@ export function LuxuryVilla3DScene({
   useEffect(() => {
     autoRotateRef.current = autoRotate
   }, [autoRotate])
+
+  useEffect(() => {
+    lightingModeRef.current = lightingMode
+  }, [lightingMode])
 
   const selectPreset = (preset: CameraPresetId) => {
     setActivePreset(preset)
@@ -372,7 +381,14 @@ export function LuxuryVilla3DScene({
         orbitAngle += dt * 0.22
       }
 
-      // Subtle pool & particle motion graphics
+      // Subtle pool & particle motion graphics + Morning/Night lighting lerp
+      const isMorning = lightingModeRef.current === 'morning'
+      ambient.intensity = THREE.MathUtils.lerp(ambient.intensity, isMorning ? 1.25 : 0.45, 0.06)
+      keyLight.intensity = THREE.MathUtils.lerp(keyLight.intensity, isMorning ? 2.85 : 0.95, 0.06)
+      rimLight.intensity = THREE.MathUtils.lerp(rimLight.intensity, isMorning ? 0.65 : 1.15, 0.06)
+      warmInteriorLight.intensity = THREE.MathUtils.lerp(warmInteriorLight.intensity, isMorning ? 0.5 : 4.6, 0.06)
+      warmGlowMat.emissiveIntensity = THREE.MathUtils.lerp(warmGlowMat.emissiveIntensity, isMorning ? 0.15 : 1.35, 0.06)
+
       poolMesh.position.y = 2.22 + Math.sin(elapsed * 2.1) * 0.006
       particles.rotation.y = elapsed * 0.03
 
@@ -489,13 +505,19 @@ export function LuxuryVilla3DScene({
         dragStateRef.current.dragging = false
         pointerOffsetRef.current = { x: 0, y: 0 }
       }}
-      className="relative h-[380px] sm:h-[460px] lg:h-[510px] w-full overflow-hidden rounded-[26px] border border-[var(--luxury-gold)]/30 bg-gradient-to-br from-[#0e131b] via-[#131a24] to-[#1a1612] shadow-[0_24px_64px_-18px_rgba(0,0,0,0.65)] select-none cursor-grab active:cursor-grabbing"
+      className={
+        variant === 'hero-bleed'
+          ? 'relative h-full w-full overflow-hidden select-none cursor-grab active:cursor-grabbing'
+          : 'relative h-[380px] sm:h-[460px] lg:h-[510px] w-full overflow-hidden rounded-[26px] border border-[var(--luxury-gold)]/30 bg-gradient-to-br from-[#0e131b] via-[#131a24] to-[#1a1612] shadow-[0_24px_64px_-18px_rgba(0,0,0,0.65)] select-none cursor-grab active:cursor-grabbing'
+      }
     >
-      {/* Subtle Blueprint Corner Framing */}
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_70%_25%,rgba(212,175,55,0.14),transparent_55%),radial-gradient(circle_at_20%_80%,rgba(63,125,92,0.16),transparent_50%)]"
-      />
+      {/* Subtle Blueprint Corner Framing (card variant only) */}
+      {variant === 'card' && (
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_70%_25%,rgba(212,175,55,0.14),transparent_55%),radial-gradient(circle_at_20%_80%,rgba(63,125,92,0.16),transparent_50%)]"
+        />
+      )}
 
       {!webglFailed ? (
         <canvas
@@ -511,8 +533,10 @@ export function LuxuryVilla3DScene({
         />
       )}
 
-      {/* Top HUD Bar */}
-      <div className="pointer-events-none absolute top-3.5 left-3.5 right-3.5 flex flex-wrap items-center justify-between gap-2">
+      {/* Top HUD Bar (card variant only) */}
+      {variant === 'card' && (
+        <>
+          <div className="pointer-events-none absolute top-3.5 left-3.5 right-3.5 flex flex-wrap items-center justify-between gap-2">
         <div className="pointer-events-auto inline-flex items-center gap-2 rounded-full border border-white/15 bg-black/55 px-3 py-1.5 text-[11px] font-semibold text-white backdrop-blur-md">
           <span className="h-2 w-2 rounded-full bg-emerald-400 animate-pulse" />
           <span>LIVE 3D ARCHITECTURAL VIEWPORT</span>
@@ -637,6 +661,8 @@ export function LuxuryVilla3DScene({
           )}
         </div>
       </div>
+      </>
+      )}
 
       {/* Subtle corner icon */}
       <div className="pointer-events-none hidden lg:flex absolute bottom-4 right-4 opacity-0">
