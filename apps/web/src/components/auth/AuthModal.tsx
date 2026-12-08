@@ -81,7 +81,7 @@ export function AuthModal({
       setFeedback({
         tone: 'danger',
         message:
-          'Google / Gmail OAuth requires Supabase configuration in .env.local. Use Guest Sandbox below.',
+          'Google OAuth requires Supabase configuration in .env.local. Use Guest Sandbox below.',
       })
       return
     }
@@ -96,7 +96,7 @@ export function AuthModal({
       setFeedback({
         tone: 'danger',
         message:
-          err instanceof Error ? err.message : 'Google / Gmail login failed.',
+          err instanceof Error ? err.message : 'Google login failed.',
       })
     } finally {
       setLoading(false)
@@ -222,7 +222,7 @@ export function AuthModal({
               }}
               className={`min-h-[38px] rounded-lg text-xs font-semibold transition-all duration-150 cursor-pointer ${
                 tab === id
-                  ? 'bg-[var(--accent-primary)] text-white shadow-[var(--neu-shadow-sm)]'
+                  ? 'bg-[var(--accent-primary)] text-[var(--accent-primary-fg)] shadow-[var(--shadow-sm)]'
                   : 'text-[var(--text-secondary)] hover:text-[var(--text-primary)]'
               }`}
             >
@@ -395,7 +395,7 @@ export function AuthModal({
                 d="M12 10.2v3.9h5.5c-.2 1.3-1.5 3.8-5.5 3.8-3.3 0-6-2.7-6-6s2.7-6 6-6c1.9 0 3.1.8 3.8 1.5l2.6-2.5C16.8 3.4 14.6 2.5 12 2.5 6.8 2.5 2.5 6.8 2.5 12s4.3 9.5 9.5 9.5c5.5 0 9.1-3.8 9.1-9.2 0-.6-.1-1.1-.2-1.6H12z"
               />
             </svg>
-            Continue with Gmail / Google
+            Continue with Google
           </NeuButton>
           <NeuButton
             type="button"
